@@ -1,0 +1,10 @@
+{
+  "Name": "Nordic Daylight",
+  "Author": "localmini",
+  "Version": "0.1.0",
+  "Description": "Shifts sunrise, sunset, and twilight by season for dark winter mornings and bright summer nights.",
+  "UniqueID": "localmini.NordicDaylight",
+  "EntryDll": "NordicDaylight.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}
