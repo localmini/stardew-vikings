@@ -13,18 +13,45 @@ namespace StardewValley.Vikings
         private const float DawnDurationMinutes = 180f;
         private const float DuskDurationMinutes = 180f;
 
+        private const int Spring01 = 0;
+        private const int Spring14 = 13;
+        private const int Summer01 = 28;
+        private const int Summer14 = 41;
+        private const int Fall01 = 56;
+        private const int Fall14 = 69;
+        private const int Winter01 = 84;
+        private const int Winter14 = 97;
+        private const int Spring01_wrapped = 112;
+        private static readonly TimeOnly Spring01_dawn = new (08, 00);
+        private static readonly TimeOnly Spring01_dusk = new (17, 00);
+        private static readonly TimeOnly Spring14_dawn = new (07, 00);
+        private static readonly TimeOnly Spring14_dusk = new (19, 00);
+        private static readonly TimeOnly Summer01_dawn = new (06, 00);
+        private static readonly TimeOnly Summer01_dusk = new (21, 00);
+        private static readonly TimeOnly Summer14_dawn = new (05, 00);
+        private static readonly TimeOnly Summer14_dusk = new (23, 00);
+        private static readonly TimeOnly Fall01_dawn = Summer01_dawn;
+        private static readonly TimeOnly Fall01_dusk = Summer01_dusk;
+        private static readonly TimeOnly Fall14_dawn = Spring14_dawn;
+        private static readonly TimeOnly Fall14_dusk = Spring14_dusk;
+        private static readonly TimeOnly Winter01_dawn = Spring01_dawn;
+        private static readonly TimeOnly Winter01_dusk = Spring01_dusk;
+        private static readonly TimeOnly Winter14_dawn = new (09, 00);
+        private static readonly TimeOnly Winter14_dusk = new (15, 00);
+        private const int MinutesPerHour = 60;
+
         // Keyframes across the 112-day year (0 = Spring 1, 97 = Winter 14), plus wrapped Spring 1 (112).
         private static readonly DaylightKeyframe[] Keyframes =
         [
-            new(0,   8 * 60, 17 * 60), // Spring 1:  08-17
-            new(13,  7 * 60, 19 * 60), // Spring 14: 07-19
-            new(28,  6 * 60, 21 * 60), // Summer 1:  06-21
-            new(41,  5 * 60, 23 * 60), // Summer 14: 05-23
-            new(56,  6 * 60, 21 * 60), // Fall 1:    06-21
-            new(69,  7 * 60, 19 * 60), // Fall 14:   07-19
-            new(84,  8 * 60, 17 * 60), // Winter 1:  08-17
-            new(97,  9 * 60, 15 * 60), // Winter 14: 09-15
-            new(112, 8 * 60, 17 * 60), // Spring 1 (wrapped)
+            new(Spring01,         Spring01_dawn.Hour * MinutesPerHour, Spring01_dusk.Hour * MinutesPerHour),
+            new(Spring14,         Spring14_dawn.Hour * MinutesPerHour, Spring14_dusk.Hour * MinutesPerHour),
+            new(Summer01,         Summer01_dawn.Hour * MinutesPerHour, Summer01_dusk.Hour * MinutesPerHour),
+            new(Summer14,         Summer14_dawn.Hour * MinutesPerHour, Summer14_dusk.Hour * MinutesPerHour),
+            new(Fall01,           Fall01_dawn.Hour   * MinutesPerHour, Fall01_dusk.Hour   * MinutesPerHour),
+            new(Fall14,           Fall14_dawn.Hour   * MinutesPerHour, Fall14_dusk.Hour   * MinutesPerHour),
+            new(Winter01,         Winter01_dawn.Hour * MinutesPerHour, Winter01_dusk.Hour * MinutesPerHour),
+            new(Winter14,         Winter14_dawn.Hour * MinutesPerHour, Winter14_dusk.Hour * MinutesPerHour),
+            new(Spring01_wrapped, Spring01_dawn.Hour * MinutesPerHour, Spring01_dusk.Hour * MinutesPerHour),
         ];
 
         public static void Apply(Harmony harmony)
